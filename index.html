@@ -1,601 +1,601 @@
-\<\!DOCTYPE html\>  
-\<html lang="en"\>  
-\<head\>  
- \<meta charset="UTF-8" /\>  
- \<meta name="viewport" content="width=device-width, initial-scale=1.0" /\>  
- \<title\>Principles — Project Spire\</title\>  
- \<style\>  
- :root {  
- --bg-base: \#0a1628;  
- --bg-surface: rgba(18, 34, 58, 0.72);  
- --bg-surface-hover: rgba(24, 46, 78, 0.85);  
- --border-subtle: rgba(148, 184, 232, 0.22);  
- --border-accent: rgba(77, 148, 255, 0.55);  
- --text-primary: \#f1f5f9;  
- --text-secondary: \#cbd5e1;  
- --text-muted: \#94a3b8;  
- --accent: \#4d94ff;  
- --accent-soft: rgba(77, 148, 255, 0.14);  
- --radius: 14px;  
- --max-width: 1080px;  
- }  
-  
- \*, \*::before, \*::after {  
- box-sizing: border-box;  
- margin: 0;  
- padding: 0;  
- }  
-  
- html {  
- scroll-behavior: smooth;  
- }  
-  
- body {  
- font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;  
- background:  
- radial-gradient(circle at 20% 0%, rgba(30, 64, 124, 0.45), transparent 52%),  
- radial-gradient(circle at 85% 25%, rgba(20, 52, 98, 0.35), transparent 48%),  
- var(--bg-base);  
- color: var(--text-primary);  
- line-height: 1.65;  
- min-height: 100vh;  
- }  
-  
- a {  
- color: \#82b4ff;  
- text-decoration: none;  
- }  
-  
- a:hover, a:focus-visible {  
- text-decoration: underline;  
- outline: none;  
- }  
-  
- header.site-header {  
- position: sticky;  
- top: 0;  
- z-index: 20;  
- backdrop-filter: blur(12px);  
- background: rgba(10, 22, 40, 0.82);  
- border-bottom: 1px solid var(--border-subtle);  
- }  
-  
- .nav-inner {  
- max-width: var(--max-width);  
- margin: 0 auto;  
- padding: 1rem 1.5rem;  
- display: flex;  
- align-items: center;  
- justify-content: space-between;  
- gap: 1rem;  
- }  
-  
- .brand {  
- font-size: 1.05rem;  
- font-weight: 700;  
- letter-spacing: 0.02em;  
- color: var(--text-primary);  
- text-decoration: none;  
- }  
-  
- nav.site-nav {  
- display: flex;  
- align-items: center;  
- gap: 1.5rem;  
- font-size: 0.95rem;  
- }  
-  
- nav.site-nav a {  
- color: var(--text-secondary);  
- font-weight: 500;  
- padding-bottom: 0.15rem;  
- border-bottom: 2px solid transparent;  
- transition: color 0.15s ease, border-color 0.15s ease;  
- }  
-  
- nav.site-nav a:hover,  
- nav.site-nav a\[aria-current="page"\] {  
- color: var(--text-primary);  
- text-decoration: none;  
- }  
-  
- nav.site-nav a\[aria-current="page"\] {  
- border-bottom-color: var(--accent);  
- }  
-  
- main {  
- max-width: var(--max-width);  
- margin: 0 auto;  
- padding: 3rem 1.5rem 5rem;  
- }  
-  
- .view\[hidden\] {  
- display: none \!important;  
- }  
-  
- .breadcrumb {  
- display: flex;  
- flex-wrap: wrap;  
- align-items: center;  
- gap: 0.5rem;  
- font-size: 0.875rem;  
- color: var(--text-muted);  
- margin-bottom: 1.25rem;  
- }  
-  
- .breadcrumb span\[aria-hidden="true"\] {  
- opacity: 0.6;  
- }  
-  
- .hero {  
- margin-bottom: 2.75rem;  
- }  
-  
- .eyebrow {  
- display: inline-block;  
- font-size: 0.78rem;  
- font-weight: 600;  
- letter-spacing: 0.08em;  
- text-transform: uppercase;  
- color: \#8ab9ff;  
- background: var(--accent-soft);  
- border: 1px solid var(--border-accent);  
- border-radius: 999px;  
- padding: 0.25rem 0.75rem;  
- margin-bottom: 1rem;  
- }  
-  
- h1 {  
- font-size: clamp(2rem, 4vw, 2.75rem);  
- font-weight: 700;  
- line-height: 1.18;  
- letter-spacing: -0.02em;  
- margin-bottom: 1rem;  
- }  
-  
- .lead {  
- font-size: 1.1rem;  
- color: var(--text-secondary);  
- max-width: 72ch;  
- }  
-  
- .card-grid {  
- display: grid;  
- grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));  
- gap: 1.25rem;  
- margin-bottom: 2.5rem;  
- }  
-  
- .card {  
- background: var(--bg-surface);  
- border: 1px solid var(--border-subtle);  
- border-radius: var(--radius);  
- padding: 1.5rem;  
- transition: border-color 0.2s ease, background 0.2s ease;  
- }  
-  
- .card:hover {  
- border-color: var(--border-accent);  
- background: var(--bg-surface-hover);  
- }  
-  
- .card h2,  
- .card h3 {  
- font-size: 1.15rem;  
- font-weight: 650;  
- margin-bottom: 0.65rem;  
- color: var(--text-primary);  
- }  
-  
- .card p,  
- .card li {  
- color: var(--text-secondary);  
- font-size: 0.96rem;  
- }  
-  
- section.content-section {  
- margin-bottom: 2.5rem;  
- }  
-  
- section.content-section \> h2 {  
- font-size: 1.5rem;  
- font-weight: 700;  
- margin-bottom: 0.75rem;  
- letter-spacing: -0.01em;  
- }  
-  
- section.content-section \> p {  
- color: var(--text-secondary);  
- margin-bottom: 1rem;  
- max-width: 78ch;  
- }  
-  
- ul.clean-list {  
- padding-left: 1.25rem;  
- display: grid;  
- gap: 0.45rem;  
- }  
-  
- .callout {  
- background: linear-gradient(135deg, rgba(24, 58, 108, 0.55), rgba(14, 34, 64, 0.78));  
- border: 1px solid var(--border-accent);  
- border-radius: var(--radius);  
- padding: 1.5rem 1.75rem;  
- }  
-  
- .callout h2 {  
- font-size: 1.2rem;  
- margin-bottom: 0.5rem;  
- }  
-  
- .callout p {  
- color: var(--text-secondary);  
- font-size: 0.96rem;  
- margin-bottom: 0.5rem;  
- }  
-  
- .callout p:last-child {  
- margin-bottom: 0;  
- }  
-  
- .meta-grid {  
- display: grid;  
- grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));  
- gap: 1rem;  
- margin-top: 1rem;  
- }  
-  
- .meta-item {  
- background: rgba(10, 22, 40, 0.5);  
- border: 1px solid var(--border-subtle);  
- border-radius: 10px;  
- padding: 0.9rem 1rem;  
- }  
-  
- .meta-label {  
- display: block;  
- font-size: 0.78rem;  
- text-transform: uppercase;  
- letter-spacing: 0.06em;  
- color: var(--text-muted);  
- margin-bottom: 0.2rem;  
- }  
-  
- .meta-value {  
- font-size: 0.95rem;  
- color: var(--text-primary);  
- font-weight: 500;  
- }  
-  
- footer.site-footer {  
- border-top: 1px solid var(--border-subtle);  
- padding: 2rem 1.5rem;  
- text-align: center;  
- color: var(--text-muted);  
- font-size: 0.875rem;  
- }  
-  
- @media (max-width: 640px) {  
- .nav-inner {  
- flex-direction: column;  
- align-items: flex-start;  
- }  
-  
- main {  
- padding: 2rem 1.15rem 3.5rem;  
- }  
- }  
- \</style\>  
-\</head\>  
-\<body\>  
- \<header class="site-header"\>  
- \<div class="nav-inner"\>  
- \<a class="brand" href="\#principles" data-route="principles"\>Project Spire\</a\>  
- \<nav class="site-nav" aria-label="Primary navigation"\>  
- \<a href="\#principles" data-route="principles"\>Principles\</a\>  
- \<a href="\#fleet" data-route="fleet"\>Fleet\</a\>  
- \<a href="\#title9" data-route="title9"\>Title IX \&amp; Civil Rights\</a\>  
- \</nav\>  
- \</div\>  
- \</header\>  
-  
- \<main\>  
- \<section id="view-principles" class="view" data-view="principles" aria-labelledby="principles-title"\>  
- \<nav class="breadcrumb" aria-label="Breadcrumb"\>  
- \<a href="\#principles" data-route="principles"\>Project Spire\</a\>  
- \<span aria-hidden="true"\>/\</span\>  
- \<span aria-current="page"\>Principles\</span\>  
- \</nav\>  
-  
- \<div class="hero"\>  
- \<span class="eyebrow"\>Human-First Governance\</span\>  
- \<h1 id="principles-title"\>Principles \&amp; Safety Architecture\</h1\>  
- \<p class="lead"\>  
- Independent safety interlocks and continuous oversight keep every Project Spire  
- platform strictly aligned with human safety, primacy, and equitable access across  
- every operating domain.  
- \</p\>  
- \</div\>  
-  
- \<section class="content-section" aria-labelledby="core-pillars-heading"\>  
- \<h2 id="core-pillars-heading"\>Core Governance Pillars\</h2\>  
- \<div class="card-grid"\>  
- \<article class="card"\>  
- \<h3\>Human Primacy\</h3\>  
- \<p\>  
- Every autonomous and assisted system operates under verifiable human authority  
- with hardware-level override paths and transparent decision telemetry.  
- \</p\>  
- \</article\>  
- \<article class="card"\>  
- \<h3\>Independent Safety Interlocks\</h3\>  
- \<p\>  
- Safety verification layers run independently from primary propulsion and mission  
- logic to enforce hard operational envelopes without single-point failures.  
- \</p\>  
- \</article\>  
- \<article class="card"\>  
- \<h3\>Continuous Oversight\</h3\>  
- \<p\>  
- Real-time monitoring, auditable compliance records, and independent review boards  
- ensure ongoing alignment with technical, legal, and civil rights standards.  
- \</p\>  
- \</article\>  
- \</div\>  
- \</section\>  
-  
- \<section class="callout" aria-labelledby="principles-nav-heading"\>  
- \<h2 id="principles-nav-heading"\>Explore Project Spire\</h2\>  
- \<p\>  
- Review active platform classes in the \<a href="\#fleet" data-route="fleet"\>Fleet overview\</a\>,  
- or read our \<a href="\#title9" data-route="title9"\>Title IX Compliance \&amp; Civil Rights Protections\</a\>.  
- \</p\>  
- \</section\>  
- \</section\>  
-  
- \<section id="view-fleet" class="view" data-view="fleet" aria-labelledby="fleet-title" hidden\>  
- \<nav class="breadcrumb" aria-label="Breadcrumb"\>  
- \<a href="\#principles" data-route="principles"\>Project Spire\</a\>  
- \<span aria-hidden="true"\>/\</span\>  
- \<span aria-current="page"\>Fleet\</span\>  
- \</nav\>  
-  
- \<div class="hero"\>  
- \<span class="eyebrow"\>Platform Domains\</span\>  
- \<h1 id="fleet-title"\>Fleet Overview\</h1\>  
- \<p class="lead"\>  
- Project Spire coordinates multi-domain systems across terrestrial, marine, vehicular,  
- and orbital programs under one unified Human-First Governance framework.  
- \</p\>  
- \</div\>  
-  
- \<section class="content-section" aria-labelledby="domains-heading"\>  
- \<h2 id="domains-heading"\>Active Program Domains\</h2\>  
- \<div class="card-grid"\>  
- \<article class="card"\>  
- \<h3\>Terrestrial\</h3\>  
- \<p\>  
- Fixed and mobile ground installations supporting research, power distribution,  
- and resilient field infrastructure.  
- \</p\>  
- \</article\>  
- \<article class="card"\>  
- \<h3\>Marine\</h3\>  
- \<p\>  
- Surface and maritime platforms engineered with redundant navigation safeguards  
- and strict environmental monitoring.  
- \</p\>  
- \</article\>  
- \<article class="card"\>  
- \<h3\>Vehicular\</h3\>  
- \<p\>  
- Integrated transport and robotic units built with independent safety interlocks  
- and deterministic operator handoff.  
- \</p\>  
- \</article\>  
- \<article class="card"\>  
- \<h3\>Orbital\</h3\>  
- \<p\>  
- High-altitude and orbital assets governed by continuous telemetry auditing and  
- fault-tolerant containment protocols.  
- \</p\>  
- \</article\>  
- \</div\>  
- \</section\>  
- \</section\>  
-  
- \<section id="view-title9" class="view" data-view="title9" aria-labelledby="title9-page-title" hidden\>  
- \<nav class="breadcrumb" aria-label="Breadcrumb"\>  
- \<a href="\#principles" data-route="principles"\>Project Spire\</a\>  
- \<span aria-hidden="true"\>/\</span\>  
- \<a href="\#principles" data-route="principles"\>Human-First Governance\</a\>  
- \<span aria-hidden="true"\>/\</span\>  
- \<span aria-current="page"\>Title IX \&amp; Civil Rights\</span\>  
- \</nav\>  
-  
- \<div class="hero"\>  
- \<span class="eyebrow"\>Human-First Governance\</span\>  
- \<h1 id="title9-page-title"\>Title IX Compliance \&amp; Civil Rights Protections\</h1\>  
- \<p class="lead"\>  
- Independent safety interlocks and continuous oversight keep every Project Spire  
- platform strictly aligned with human safety and primacy. That commitment extends  
- beyond engineering to equal access, dignity, and civil rights across every  
- terrestrial, marine, vehicular, and orbital program.  
- \</p\>  
- \</div\>  
-  
- \<section class="content-section" aria-labelledby="title-ix-heading"\>  
- \<h2 id="title-ix-heading"\>Title IX Non-Discrimination Notice\</h2\>  
- \<p\>  
- In accordance with Title IX of the Education Amendments of 1972 (20 U.S.C. \&sect; 1681  
- et seq.) and its implementing regulations, Project Spire does not discriminate on  
- the basis of sex in any education program, research initiative, workforce training  
- track, facility, or activity that it operates or sponsors.  
- \</p\>  
- \<div class="card-grid"\>  
- \<article class="card"\>  
- \<h3\>Scope of Protection\</h3\>  
- \<p\>  
- Title IX protections apply to all applicants, trainees, researchers, partners,  
- contractors, and visitors participating in Project Spire educational, technical,  
- and collaborative activities\&mdash;both on-site and in remote or digital environments.  
- \</p\>  
- \</article\>  
- \<article class="card"\>  
- \<h3\>Prohibited Conduct\</h3\>  
- \<p\>  
- Discrimination based on sex, including sexual harassment, sexual assault,  
- dating violence, domestic violence, stalking, sex-based stereotyping, and  
- disparate treatment in access or opportunities, is strictly prohibited.  
- \</p\>  
- \</article\>  
- \<article class="card"\>  
- \<h3\>Zero Tolerance for Retaliation\</h3\>  
- \<p\>  
- No individual may be intimidated, threatened, coerced, or discriminated against  
- for making a good-faith report, filing a formal complaint, or participating in  
- an inquiry, investigation, or resolution proceeding.  
- \</p\>  
- \</article\>  
- \</div\>  
- \</section\>  
-  
- \<section class="content-section" aria-labelledby="civil-rights-heading"\>  
- \<h2 id="civil-rights-heading"\>Civil Rights \&amp; Equal Opportunity Protections\</h2\>  
- \<p\>  
- Under Human-First Governance, Project Spire upholds applicable federal, state, and  
- local civil rights standards so that every participant has equitable access to  
- research, facilities, and advancement.  
- \</p\>  
- \<div class="card-grid"\>  
- \<article class="card"\>  
- \<h3\>Equal Access \&amp; Non-Discrimination\</h3\>  
- \<p\>  
- Project Spire prohibits discrimination based on race, color, national origin,  
- sex, age, disability, religion, veteran status, genetic information, or any  
- other characteristic protected by law.  
- \</p\>  
- \</article\>  
- \<article class="card"\>  
- \<h3\>Accessibility \&amp; Accommodations\</h3\>  
- \<p\>  
- Physical workspaces, training materials, and digital tools are designed for  
- accessibility. Reasonable accommodations are provided for individuals with  
- disabilities and for pregnancy-related conditions as required by law.  
- \</p\>  
- \</article\>  
- \<article class="card"\>  
- \<h3\>Safety \&amp; Independent Oversight\</h3\>  
- \<p\>  
- Compliance reviews are overseen independently from operational leadership to  
- ensure impartial evaluation, transparent accountability, and corrective action  
- when risks or barriers are identified.  
- \</p\>  
- \</article\>  
- \</div\>  
- \</section\>  
-  
- \<section class="content-section" aria-labelledby="reporting-heading"\>  
- \<h2 id="reporting-heading"\>Reporting, Supportive Measures \&amp; Grievance Process\</h2\>  
- \<div class="card-grid"\>  
- \<article class="card"\>  
- \<h3\>1. Prompt Reporting\</h3\>  
- \<p\>  
- Any individual may report suspected Title IX violations or civil rights concerns  
- in person, by email, or through the designated compliance intake channel,  
- regardless of whether the reporter is directly affected.  
- \</p\>  
- \</article\>  
- \<article class="card"\>  
- \<h3\>2. Supportive Measures\</h3\>  
- \<p\>  
- Non-disciplinary, non-punitive supportive measures\&mdash;such as schedule adjustments,  
- workspace modifications, no-contact directives, or counseling referrals\&mdash;are  
- offered promptly to preserve safety and equal access.  
- \</p\>  
- \</article\>  
- \<article class="card"\>  
- \<h3\>3. Fair \&amp; Timely Resolution\</h3\>  
- \<p\>  
- Formal complaints follow a documented, impartial grievance process with clear  
- notice, an objective investigation, an opportunity for parties to respond, and a  
- written determination with appeal rights.  
- \</p\>  
- \</article\>  
- \</div\>  
- \</section\>  
-  
- \<section class="callout" aria-labelledby="coordinator-heading"\>  
- \<h2 id="coordinator-heading"\>Title IX \&amp; Civil Rights Coordinator\</h2\>  
- \<p\>  
- Questions regarding Title IX compliance, civil rights protections, reasonable  
- accommodations, or filing a report may be directed to the Project Spire Title IX  
- \&amp; Civil Rights Coordinator.  
- \</p\>  
- \<div class="meta-grid"\>  
- \<div class="meta-item"\>  
- \<span class="meta-label"\>Office\</span\>  
- \<span class="meta-value"\>Human-First Governance Compliance\</span\>  
- \</div\>  
- \<div class="meta-item"\>  
- \<span class="meta-label"\>Email\</span\>  
- \<span class="meta-value"\>title9@projectspire.example\</span\>  
- \</div\>  
- \<div class="meta-item"\>  
- \<span class="meta-label"\>External Enforcement\</span\>  
- \<span class="meta-value"\>  
- \<a href="https://www2.ed.gov/about/offices/list/ocr/index.html" target="\_blank" rel="noopener noreferrer"\>  
- U.S. Dept. of Education OCR  
- \</a\>  
- \</span\>  
- \</div\>  
- \</div\>  
- \</section\>  
- \</section\>  
- \</main\>  
-  
- \<footer class="site-footer"\>  
- \<p\>\&copy; 2026 Project Spire \&middot; Human-First Governance\</p\>  
- \</footer\>  
-  
- \<script\>  
- (function () {  
- const ROUTES = {  
- principles: { title: "Principles — Project Spire" },  
- fleet: { title: "Fleet — Project Spire" },  
- title9: { title: "Title IX Compliance & Civil Rights Protections — Project Spire" }  
- };  
-  
- const views = Array.from(document.querySelectorAll(".view\[data-view\]"));  
- const navLinks = Array.from(document.querySelectorAll("nav.site-nav a\[data-route\]"));  
-  
- function resolveRoute() {  
- const raw = (window.location.hash || "").replace(/^\#\\/?/, "").trim().toLowerCase();  
- return Object.prototype.hasOwnProperty.call(ROUTES, raw) ? raw : "principles";  
- }  
-  
- function renderRoute() {  
- const route = resolveRoute();  
-  
- views.forEach(function (view) {  
- view.hidden = view.getAttribute("data-view") \!== route;  
- });  
-  
- navLinks.forEach(function (link) {  
- if (link.getAttribute("data-route") === route) {  
- link.setAttribute("aria-current", "page");  
- } else {  
- link.removeAttribute("aria-current");  
- }  
- });  
-  
- document.title = ROUTES\[route\].title;  
- window.scrollTo({ top: 0, behavior: "auto" });  
- }  
-  
- window.addEventListener("hashchange", renderRoute);  
- renderRoute();  
- })();  
- \</script\>  
-\</body\>  
-\</html\>  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Principles — Project Spire</title>
+  <style>
+    :root {
+      --bg-base: #0a1628;
+      --bg-surface: rgba(18, 34, 58, 0.72);
+      --bg-surface-hover: rgba(24, 46, 78, 0.85);
+      --border-subtle: rgba(148, 184, 232, 0.22);
+      --border-accent: rgba(77, 148, 255, 0.55);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #4d94ff;
+      --accent-soft: rgba(77, 148, 255, 0.14);
+      --radius: 14px;
+      --max-width: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(30, 64, 124, 0.45), transparent 52%),
+        radial-gradient(circle at 85% 25%, rgba(20, 52, 98, 0.35), transparent 48%),
+        var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a {
+      color: #82b4ff;
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
+      outline: none;
+    }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 22, 40, 0.82);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    nav.site-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    nav.site-nav a {
+      color: var(--text-secondary);
+      font-weight: 500;
+      padding-bottom: 0.15rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    nav.site-nav a:hover,
+    nav.site-nav a[aria-current="page"] {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    nav.site-nav a[aria-current="page"] {
+      border-bottom-color: var(--accent);
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .view[hidden] {
+      display: none !important;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .breadcrumb span[aria-hidden="true"] {
+      opacity: 0.6;
+    }
+
+    .hero {
+      margin-bottom: 2.75rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8ab9ff;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 72ch;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-surface-hover);
+    }
+
+    .card h2,
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 650;
+      margin-bottom: 0.65rem;
+      color: var(--text-primary);
+    }
+
+    .card p,
+    .card li {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    section.content-section {
+      margin-bottom: 2.5rem;
+    }
+
+    section.content-section > h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    section.content-section > p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      max-width: 78ch;
+    }
+
+    ul.clean-list {
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .callout {
+      background: linear-gradient(135deg, rgba(24, 58, 108, 0.55), rgba(14, 34, 64, 0.78));
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+    }
+
+    .callout h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .callout p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .meta-item {
+      background: rgba(10, 22, 40, 0.5);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    footer.site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      main {
+        padding: 2rem 1.15rem 3.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#principles" data-route="principles">Project Spire</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#principles" data-route="principles">Principles</a>
+        <a href="#fleet" data-route="fleet">Fleet</a>
+        <a href="#title9" data-route="title9">Title IX &amp; Civil Rights</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-principles" class="view" data-view="principles" aria-labelledby="principles-title">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="#principles" data-route="principles">Project Spire</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Principles</span>
+      </nav>
+
+      <div class="hero">
+        <span class="eyebrow">Human-First Governance</span>
+        <h1 id="principles-title">Principles &amp; Safety Architecture</h1>
+        <p class="lead">
+          Independent safety interlocks and continuous oversight keep every Project Spire
+          platform strictly aligned with human safety, primacy, and equitable access across
+          every operating domain.
+        </p>
+      </div>
+
+      <section class="content-section" aria-labelledby="core-pillars-heading">
+        <h2 id="core-pillars-heading">Core Governance Pillars</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Human Primacy</h3>
+            <p>
+              Every autonomous and assisted system operates under verifiable human authority
+              with hardware-level override paths and transparent decision telemetry.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Independent Safety Interlocks</h3>
+            <p>
+              Safety verification layers run independently from primary propulsion and mission
+              logic to enforce hard operational envelopes without single-point failures.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Continuous Oversight</h3>
+            <p>
+              Real-time monitoring, auditable compliance records, and independent review boards
+              ensure ongoing alignment with technical, legal, and civil rights standards.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="callout" aria-labelledby="principles-nav-heading">
+        <h2 id="principles-nav-heading">Explore Project Spire</h2>
+        <p>
+          Review active platform classes in the <a href="#fleet" data-route="fleet">Fleet overview</a>,
+          or read our <a href="#title9" data-route="title9">Title IX Compliance &amp; Civil Rights Protections</a>.
+        </p>
+      </section>
+    </section>
+
+    <section id="view-fleet" class="view" data-view="fleet" aria-labelledby="fleet-title" hidden>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="#principles" data-route="principles">Project Spire</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Fleet</span>
+      </nav>
+
+      <div class="hero">
+        <span class="eyebrow">Platform Domains</span>
+        <h1 id="fleet-title">Fleet Overview</h1>
+        <p class="lead">
+          Project Spire coordinates multi-domain systems across terrestrial, marine, vehicular,
+          and orbital programs under one unified Human-First Governance framework.
+        </p>
+      </div>
+
+      <section class="content-section" aria-labelledby="domains-heading">
+        <h2 id="domains-heading">Active Program Domains</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Terrestrial</h3>
+            <p>
+              Fixed and mobile ground installations supporting research, power distribution,
+              and resilient field infrastructure.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Marine</h3>
+            <p>
+              Surface and maritime platforms engineered with redundant navigation safeguards
+              and strict environmental monitoring.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Vehicular</h3>
+            <p>
+              Integrated transport and robotic units built with independent safety interlocks
+              and deterministic operator handoff.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Orbital</h3>
+            <p>
+              High-altitude and orbital assets governed by continuous telemetry auditing and
+              fault-tolerant containment protocols.
+            </p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section id="view-title9" class="view" data-view="title9" aria-labelledby="title9-page-title" hidden>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="#principles" data-route="principles">Project Spire</a>
+        <span aria-hidden="true">/</span>
+        <a href="#principles" data-route="principles">Human-First Governance</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Title IX &amp; Civil Rights</span>
+      </nav>
+
+      <div class="hero">
+        <span class="eyebrow">Human-First Governance</span>
+        <h1 id="title9-page-title">Title IX Compliance &amp; Civil Rights Protections</h1>
+        <p class="lead">
+          Independent safety interlocks and continuous oversight keep every Project Spire
+          platform strictly aligned with human safety and primacy. That commitment extends
+          beyond engineering to equal access, dignity, and civil rights across every
+          terrestrial, marine, vehicular, and orbital program.
+        </p>
+      </div>
+
+      <section class="content-section" aria-labelledby="title-ix-heading">
+        <h2 id="title-ix-heading">Title IX Non-Discrimination Notice</h2>
+        <p>
+          In accordance with Title IX of the Education Amendments of 1972 (20 U.S.C. &sect; 1681
+          et seq.) and its implementing regulations, Project Spire does not discriminate on
+          the basis of sex in any education program, research initiative, workforce training
+          track, facility, or activity that it operates or sponsors.
+        </p>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Scope of Protection</h3>
+            <p>
+              Title IX protections apply to all applicants, trainees, researchers, partners,
+              contractors, and visitors participating in Project Spire educational, technical,
+              and collaborative activities&mdash;both on-site and in remote or digital environments.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Prohibited Conduct</h3>
+            <p>
+              Discrimination based on sex, including sexual harassment, sexual assault,
+              dating violence, domestic violence, stalking, sex-based stereotyping, and
+              disparate treatment in access or opportunities, is strictly prohibited.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Zero Tolerance for Retaliation</h3>
+            <p>
+              No individual may be intimidated, threatened, coerced, or discriminated against
+              for making a good-faith report, filing a formal complaint, or participating in
+              an inquiry, investigation, or resolution proceeding.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section" aria-labelledby="civil-rights-heading">
+        <h2 id="civil-rights-heading">Civil Rights &amp; Equal Opportunity Protections</h2>
+        <p>
+          Under Human-First Governance, Project Spire upholds applicable federal, state, and
+          local civil rights standards so that every participant has equitable access to
+          research, facilities, and advancement.
+        </p>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Equal Access &amp; Non-Discrimination</h3>
+            <p>
+              Project Spire prohibits discrimination based on race, color, national origin,
+              sex, age, disability, religion, veteran status, genetic information, or any
+              other characteristic protected by law.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Accessibility &amp; Accommodations</h3>
+            <p>
+              Physical workspaces, training materials, and digital tools are designed for
+              accessibility. Reasonable accommodations are provided for individuals with
+              disabilities and for pregnancy-related conditions as required by law.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Safety &amp; Independent Oversight</h3>
+            <p>
+              Compliance reviews are overseen independently from operational leadership to
+              ensure impartial evaluation, transparent accountability, and corrective action
+              when risks or barriers are identified.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section" aria-labelledby="reporting-heading">
+        <h2 id="reporting-heading">Reporting, Supportive Measures &amp; Grievance Process</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>1. Prompt Reporting</h3>
+            <p>
+              Any individual may report suspected Title IX violations or civil rights concerns
+              in person, by email, or through the designated compliance intake channel,
+              regardless of whether the reporter is directly affected.
+            </p>
+          </article>
+          <article class="card">
+            <h3>2. Supportive Measures</h3>
+            <p>
+              Non-disciplinary, non-punitive supportive measures&mdash;such as schedule adjustments,
+              workspace modifications, no-contact directives, or counseling referrals&mdash;are
+              offered promptly to preserve safety and equal access.
+            </p>
+          </article>
+          <article class="card">
+            <h3>3. Fair &amp; Timely Resolution</h3>
+            <p>
+              Formal complaints follow a documented, impartial grievance process with clear
+              notice, an objective investigation, an opportunity for parties to respond, and a
+              written determination with appeal rights.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="callout" aria-labelledby="coordinator-heading">
+        <h2 id="coordinator-heading">Title IX &amp; Civil Rights Coordinator</h2>
+        <p>
+          Questions regarding Title IX compliance, civil rights protections, reasonable
+          accommodations, or filing a report may be directed to the Project Spire Title IX
+          &amp; Civil Rights Coordinator.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Office</span>
+            <span class="meta-value">Human-First Governance Compliance</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Email</span>
+            <span class="meta-value">title9@projectspire.example</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">External Enforcement</span>
+            <span class="meta-value">
+              <a href="https://www2.ed.gov/about/offices/list/ocr/index.html" target="_blank" rel="noopener noreferrer">
+                U.S. Dept. of Education OCR
+              </a>
+            </span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Project Spire &middot; Human-First Governance</p>
+  </footer>
+
+  <script>
+    (function () {
+      const ROUTES = {
+        principles: { title: "Principles — Project Spire" },
+        fleet: { title: "Fleet — Project Spire" },
+        title9: { title: "Title IX Compliance & Civil Rights Protections — Project Spire" }
+      };
+
+      const views = Array.from(document.querySelectorAll(".view[data-view]"));
+      const navLinks = Array.from(document.querySelectorAll("nav.site-nav a[data-route]"));
+
+      function resolveRoute() {
+        const raw = (window.location.hash || "").replace(/^#\/?/, "").trim().toLowerCase();
+        return Object.prototype.hasOwnProperty.call(ROUTES, raw) ? raw : "principles";
+      }
+
+      function renderRoute() {
+        const route = resolveRoute();
+
+        views.forEach(function (view) {
+          view.hidden = view.getAttribute("data-view") !== route;
+        });
+
+        navLinks.forEach(function (link) {
+          if (link.getAttribute("data-route") === route) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+        document.title = ROUTES[route].title;
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      window.addEventListener("hashchange", renderRoute);
+      renderRoute();
+    })();
+  </script>
+</body>
+</html>
